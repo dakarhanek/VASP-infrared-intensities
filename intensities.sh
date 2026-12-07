@@ -6,11 +6,11 @@
 printf "..reading OUTCAR"
 BORN_NROWS=`grep NIONS OUTCAR | awk '{print $12*4+1}'`
 if [ `grep 'BORN' OUTCAR | wc -l` = 0 ] ; then printf " .. FAILED! Born effective charges missing! Bye! \n\n" ; exit 1 ; fi
-grep "in e, cummulative" -A $BORN_NROWS OUTCAR > born.txt
+grep -m1 "BORN EFFECTIVE CHARGES" -A $BORN_NROWS OUTCAR > born.txt
 
 # extract Eigenvectors and eigenvalues
 if [ `grep 'SQRT(mass)' OUTCAR | wc -l` != 1 ] ; then printf " .. FAILED! Restart VASP with NWRITE=3! Bye! \n\n" ; exit 1 ; fi
-EIG_NVIBS=`grep -A 2000 'SQRT(mass)' OUTCAR | grep 'cm-1' | wc -l`
+EIG_NVIBS=`sed -n '/SQRT(mass)/,$p' OUTCAR | grep 'cm-1' | wc -l`
 EIG_NIONS=`grep NIONS OUTCAR | awk '{print $12}'`
 EIG_NROWS=`echo "($EIG_NIONS+3)*$EIG_NVIBS+3" | bc`
 grep -A $(($EIG_NROWS+2)) 'SQRT(mass)' OUTCAR | tail -n $(($EIG_NROWS+1)) | sed 's/f\/i/fi /g' > eigenvectors.txt
