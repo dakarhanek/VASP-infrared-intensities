@@ -1,9 +1,9 @@
 # VASP-infrared-intensities
 A script for extraction of infrared intensities from VASP calculations.
 
-The script has been refactored by A. Zaichenko using python3. The legacy bash version by David Karhánek
- ->  
- -> **[this github.com location](https://github.com/dakarhanek/VASP-infrared-intensities/) or [DOI 10.5281/zenodo.3930989](https://dx.doi.org/10.5281/zenodo.3930989) hereafter**.
+The script has been refactored by A. Zaichenko using python3. The legacy based bash version by David Karhánek
+ 
+ -> **[this github.com location](https://github.com/dakarhanek/VASP-infrared-intensities/)**.
 
 is avaliable in folder `legacy`.
 
